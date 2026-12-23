@@ -71,7 +71,7 @@ jobs:
           persist-credentials: false
       # Free gitleaks CLI via the official Docker image — the gitleaks-action
       # requires a paid GITLEAKS_LICENSE for org repos (breaking change), which
-      # the ecosystem does not provision. The CLI performs the same scan with no
+      # the organization does not provision. The CLI performs the same scan with no
       # license gate. Pinned to a released tag; scans full history (checkout
       # fetch-depth: 0 above).
       - name: gitleaks (CLI, no license)

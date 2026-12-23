@@ -32,7 +32,7 @@
           </ul>
         </div>
 
-        <!-- Ecosystem -->
+        <!-- Sites -->
         <div>
           <h4 class="mb-4 font-display text-xs font-semibold uppercase tracking-widest opacity-50"><?= htmlspecialchars(t('footer_ecosystem_heading')) ?></h4>
           <ul class="space-y-2 text-sm" :class="dark ? 'text-void-400' : 'text-void-500'">

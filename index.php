@@ -23,7 +23,11 @@ if (preg_match("#^/({$langPattern})(/.*)?$#", $rawPath, $matches)) {
     $path = rtrim($matches[2] ?? '/', '/') ?: '/';
 } else {
     $lang = detect_lang();
-    $redirect = $rawPath === '/' ? "/{$lang}/" : "/{$lang}{$rawPath}";
+    $safeRawPath = '/' . ltrim($rawPath, '/\\');
+    if (preg_match('/[\x00-\x1F\x7F]/', $safeRawPath) === 1) {
+        $safeRawPath = '/';
+    }
+    $redirect = ($safeRawPath === '/' ? "/{$lang}/" : "/{$lang}{$safeRawPath}") . current_query_suffix();
     header("Location: {$redirect}", true, 302);
     exit;
 }

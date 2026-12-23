@@ -80,10 +80,44 @@ if ($functions !== '') {
     check(current_path() === '/', 'current path must remove the Russian prefix');
     $_SERVER['REQUEST_URI'] = '/en/status?from=test';
     check(current_path() === '/status', 'current path must strip prefix and query');
+    check(current_query_suffix('/en/status?token=abc&utm_source=mail') === '?token=abc&utm_source=mail', 'query suffix must preserve query params');
+    check(current_query_suffix("/en/status?a=1\r\nSet-Cookie: evil=1") === '', 'query suffix must reject CRLF injection');
+    check(lang_switch_url('ru', '/status', '/en/status?token=abc') === '/ru/status?token=abc', 'lang_switch_url must preserve path and query');
+    check(lang_switch_url('ru', '//evil.com/x', '/en/?a=1') === '/ru/evil.com/x?a=1', 'lang_switch_url must prevent protocol-relative open redirect');
 }
 
 $index = source("$root/index.php");
 check(str_contains($index, "detect_lang()"), 'prefix-less routing must detect language');
+check(current_query_suffix("/en/?a=1\x00") === '' && current_query_suffix("/en/?a=\t1") === '', 'query suffix must reject control characters');
+check(current_query_suffix("/en/?a=\xff b") === '?a=%FF%20b', 'query suffix must percent-encode non-ASCII bytes and spaces');
+check(strlen(current_query_suffix('/en/?' . str_repeat('a', 2048))) === 2049 && current_query_suffix('/en/?' . str_repeat('a', 2049)) === '', 'query suffix must drop over 2048 bytes');
+check(lang_switch_url('ru', '/\\evil.com', '/en/') === '/ru/evil.com', 'lang_switch_url must strip a leading backslash');
+
+// Behaviour of the real front controller: redirects and rendered links.
+$probe = stream_socket_server('tcp://127.0.0.1:0');
+$port = (int) substr((string) strrchr((string) stream_socket_get_name($probe, false), ':'), 1);
+fclose($probe);
+$null = ['file', '/dev/null', 'w'];
+$server = proc_open([PHP_BINARY, '-S', "127.0.0.1:{$port}", "$root/index.php"], [1 => $null, 2 => $null], $pipes, $root);
+for ($i = 0; $i < 100 && !($up = @fsockopen('127.0.0.1', $port)); $i++) { usleep(100000); }
+$fetch = static function (string $target) use ($port): array {
+    $socket = fsockopen('127.0.0.1', $port);
+    fwrite($socket, "GET {$target} HTTP/1.1\r\nHost: 127.0.0.1\r\nAccept-Language: en\r\nConnection: close\r\n\r\n");
+    [$head, $body] = explode("\r\n\r\n", (string) stream_get_contents($socket), 2) + [1 => ''];
+    fclose($socket);
+    return [preg_match('/^Location: (.*)$/mi', $head, $m) ? trim($m[1]) : null, $body];
+};
+check($fetch('/?a=1&next=//evil.com')[0] === '/en/?a=1&next=//evil.com', 'prefix-less redirect must keep the query');
+foreach (['//evil.com', '//evil.com/x', '/\\evil.com', 'http://evil.com/x'] as $hostile) {
+    $location = $fetch($hostile)[0];
+    check($location === null || preg_match('#^/(?![/\\\\])#', $location) === 1, "redirect must stay on this origin for $hostile");
+}
+$body = $fetch('/en/?a=1&x=%22%3E')[1];
+check(str_contains($body, 'href="/ru/?a=1&amp;x=%22%3E"'), 'language link must carry the query');
+check(str_contains($body, 'u.hash = w.location.hash'), 'header script must apply the fragment');
+check(preg_match('#<(?:link rel="(?:canonical|alternate)"|meta property="og:url")[^>]*\?#', $body) === 0, 'canonical and hreflang must not carry the query');
+proc_terminate($server);
+
 check(str_contains($index, 'header("Location: {$redirect}", true, 302)'), 'prefix-less routing must issue a 302');
 check(str_contains($index, "setcookie('lang'"), 'router must persist the language cookie');
 check(str_contains($index, "86400 * 365"), 'language cookie must last one year');

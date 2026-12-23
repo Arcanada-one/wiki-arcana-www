@@ -186,16 +186,43 @@ $ogImageUrl = url('img/og-image.svg');
       </a>
 
       <nav aria-label="<?= htmlspecialchars(t('nav_label'), ENT_QUOTES) ?>" class="flex items-center gap-1.5">
-        <?php $cp = current_path(); ?>
+        <?php $cp = current_path(); $qs = current_query_suffix(); ?>
         <div class="flex items-center rounded-full p-1 text-xs font-semibold"
              :class="dark ? 'bg-white/10' : 'bg-void-200/70'">
-          <a href="<?= lang_url($cp, 'en') ?>" aria-label="<?= htmlspecialchars(t('switch_english'), ENT_QUOTES) ?>"
+          <a href="<?= htmlspecialchars(lang_url($cp, 'en') . $qs, ENT_QUOTES, 'UTF-8') ?>" data-lang-switch="en" aria-label="<?= htmlspecialchars(t('switch_english'), ENT_QUOTES) ?>"
              class="flex min-h-9 min-w-10 items-center justify-center rounded-full px-2 <?= $lang === 'en' ? 'bg-violet-600 text-white' : '' ?>"
              <?= $lang === 'en' ? '' : ':class="dark ? \'text-void-300 hover:text-white\' : \'text-void-500 hover:text-void-900\'"' ?>>EN</a>
-          <a href="<?= lang_url($cp, 'ru') ?>" aria-label="<?= htmlspecialchars(t('switch_russian'), ENT_QUOTES) ?>"
+          <a href="<?= htmlspecialchars(lang_url($cp, 'ru') . $qs, ENT_QUOTES, 'UTF-8') ?>" data-lang-switch="ru" aria-label="<?= htmlspecialchars(t('switch_russian'), ENT_QUOTES) ?>"
              class="flex min-h-9 min-w-10 items-center justify-center rounded-full px-2 <?= $lang === 'ru' ? 'bg-violet-600 text-white' : '' ?>"
              <?= $lang === 'ru' ? '' : ':class="dark ? \'text-void-300 hover:text-white\' : \'text-void-500 hover:text-void-900\'"' ?>>RU</a>
         </div>
+        <script>
+          (function (w, d) {
+            function syncLangLink(a) {
+              var raw = a.getAttribute('href');
+              if (!raw || raw.charAt(0) !== '/' || raw.charAt(1) === '/' || raw.charAt(1) === '\\') return;
+              try {
+                var u = new URL(raw, w.location.origin);
+                if (u.origin !== w.location.origin) return;
+                u.search = w.location.search.length > 2049 ? '' : w.location.search;
+                u.hash = w.location.hash || '';
+                a.setAttribute('href', u.pathname + u.search + u.hash);
+              } catch (err) {}
+            }
+            function syncAll() {
+              var links = d.querySelectorAll('a[data-lang-switch]');
+              for (var i = 0; i < links.length; i++) syncLangLink(links[i]);
+            }
+            function onLang(e) {
+              var a = e.target && e.target.closest ? e.target.closest('a[data-lang-switch]') : null;
+              if (a) syncLangLink(a);
+            }
+            syncAll();
+            w.addEventListener('hashchange', syncAll);
+            d.addEventListener('click', onLang, true);
+            d.addEventListener('auxclick', onLang, true);
+          })(window, document);
+        </script>
         <button type="button" @click="dark = !dark"
                 class="flex h-11 w-11 items-center justify-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
                 :class="dark ? 'text-void-300 hover:bg-white/10' : 'text-void-500 hover:bg-void-200'"

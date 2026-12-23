@@ -48,6 +48,57 @@ function current_path(): string
     return $uri;
 }
 
+/**
+ * Return the current query string with a leading '?', or '' when empty.
+ *
+ * Parameters are copied verbatim (order, duplicates, arrays). A query with control
+ * characters is dropped (header injection in Location); non-ASCII bytes and spaces are
+ * percent-encoded (invalid UTF-8 would otherwise blank an escaped href); a result over
+ * 2048 bytes is dropped, so a Location header stays within the FastCGI header buffer.
+ */
+function current_query_suffix(?string $requestUri = null): string
+{
+    if ($requestUri !== null) {
+        if (preg_match('/[\x00-\x1F\x7F]/', $requestUri) === 1) {
+            return '';
+        }
+        $qPos = strpos($requestUri, '?');
+        $raw = $qPos === false ? '' : substr($requestUri, $qPos + 1);
+    } elseif (isset($_SERVER['QUERY_STRING']) && is_string($_SERVER['QUERY_STRING']) && $_SERVER['QUERY_STRING'] !== '') {
+        $raw = $_SERVER['QUERY_STRING'];
+    } else {
+        $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+        if (preg_match('/[\x00-\x1F\x7F]/', $uri) === 1) {
+            return '';
+        }
+        $qPos = strpos($uri, '?');
+        $raw = $qPos === false ? '' : substr($uri, $qPos + 1);
+    }
+    $hashPos = strpos($raw, '#');
+    if ($hashPos !== false) {
+        $raw = substr($raw, 0, $hashPos);
+    }
+    if ($raw === '' || preg_match('/[\x00-\x1F\x7F]/', $raw) === 1) {
+        return '';
+    }
+    $raw = (string) preg_replace_callback('/[^\x21-\x7E]/', static fn (array $m): string => rawurlencode($m[0]), $raw);
+    return strlen($raw) > 2048 ? '' : '?' . $raw;
+}
+
+/**
+ * Build a same-origin language-switch URL preserving the current route and query string.
+ * Browser fragments (#hash) are preserved client-side.
+ */
+function lang_switch_url(string $targetLang, ?string $path = null, ?string $requestUri = null): string
+{
+    $route = $path ?? current_path();
+    $route = '/' . ltrim($route, '/\\');
+    if (preg_match('/[\x00-\x1F\x7F]/', $route) === 1) {
+        $route = '/';
+    }
+    return lang_url($route, $targetLang) . current_query_suffix($requestUri);
+}
+
 /** Translate a content key for the active language. */
 function t(string $key): string
 {

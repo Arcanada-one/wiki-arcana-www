@@ -2,7 +2,7 @@
 // Design canon shared with the Arcanada landing (arcanada.ai): void/violet/gold/mint
 // palette, Cinzel/DM Sans/JetBrains Mono type ramp, and the float/glow/fade-up
 // animation set. Kept in sync by hand so arcanada.wiki reads as one family with
-// the rest of the ecosystem sites.
+// the other sites of the laboratory.
 module.exports = {
   darkMode: 'class',
   content: [
