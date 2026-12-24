@@ -14,4 +14,10 @@ For local browser verification, run `php -S 127.0.0.1:8099 index.php`, then open
 
 Branch protection must require review plus PHP, content-parity, link, and security checks; disable force pushes; and keep deploy credentials out of forked pull-request jobs.
 
+## About
+
+Wiki Arcana is a project of the Laboratory of Autonomous Systems and Technologies (LAST), Arcanada: <https://arcanada.ai/en/>. Contact: mail@arcanada.ai.
+
+Product website: <https://arcanada.wiki/en/>.
+
 MIT licensed.
