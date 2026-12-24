@@ -1,0 +1,10 @@
+# Wiki Arcana
+
+> A knowledge base for agents: graph and vector storage with tiered access, over API and MCP.
+
+A project of Arcanada, the Laboratory of Autonomous Systems and Technologies (LAST): https://arcanada.ai/en/
+
+- Stage: in development. No knowledge content is published yet, so there is nothing to try.
+- Documentation: https://github.com/Arcanada-one/wiki-arcana#readme
+- Repository: https://github.com/Arcanada-one/wiki-arcana
+- Contact: mail@arcanada.ai

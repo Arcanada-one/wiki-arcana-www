@@ -178,7 +178,7 @@ $ogImageUrl = url('img/og-image.svg');
   "
   class="noise min-h-screen font-body antialiased transition-colors duration-500"
   :class="dark ? 'bg-void-950 text-void-100' : 'bg-void-50 text-void-800'"
->
+><!--email_off-->
   <a href="#main-content" class="sr-only z-[10000] rounded-md bg-violet-700 px-4 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
     Skip to content
   </a>

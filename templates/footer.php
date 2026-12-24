@@ -38,8 +38,9 @@
         <div>
           <h4 class="mb-4 font-display text-xs font-semibold uppercase tracking-widest opacity-50"><?= htmlspecialchars(t('footer_ecosystem_heading')) ?></h4>
           <ul class="space-y-2 text-sm" :class="dark ? 'text-void-400' : 'text-void-500'">
-            <li><a href="https://arcanada.ai" target="_blank" rel="noopener" class="transition-colors hover:text-violet-400">arcanada.ai</a></li>
-            <li><a href="https://datarim.club" target="_blank" rel="noopener" class="transition-colors hover:text-violet-400">datarim.club</a></li>
+            <li><a href="https://github.com/Arcanada-one/wiki-arcana#readme" target="_blank" rel="noopener" class="transition-colors hover:text-violet-400"><?= $lang === 'ru' ? 'Документация' : 'Documentation' ?></a></li>
+            <li><a href="https://arcanada.ai/<?= $lang ?>/" target="_blank" rel="noopener" class="transition-colors hover:text-violet-400">arcanada.ai</a></li>
+            <li><a href="https://datarim.club/<?= $lang ?>/" target="_blank" rel="noopener" class="transition-colors hover:text-violet-400">datarim.club</a></li>
             <li><span>arcanada.wiki</span></li>
           </ul>
         </div>
@@ -57,5 +58,5 @@
       </div>
     </div>
   </footer>
-</body>
+<!--/email_off--></body>
 </html>

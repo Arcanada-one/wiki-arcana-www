@@ -125,6 +125,17 @@ foreach (['en' => 'A project of the Laboratory of Autonomous Systems and Technol
     $graph = json_decode($block[1] ?? '', true)['@graph'] ?? [];
     check(array_column($graph, '@type') === ['Organization', 'WebSite', 'CreativeWork'], "$code: structured data is missing");
 }
+// llms.txt, mail readable without JavaScript, links that do not redirect.
+$llms = (string) @file_get_contents($root . '/llms.txt');
+foreach (['# Wiki Arcana', 'Arcanada, the Laboratory of Autonomous Systems and Technologies (LAST)', 'https://arcanada.ai/en/', 'mail@arcanada.ai', 'https://github.com/Arcanada-one/wiki-arcana', 'No knowledge content is published yet'] as $needle) {
+    check(str_contains($llms, $needle), "llms.txt lacks $needle");
+}
+foreach (['/en/', '/ru/'] as $path) {
+    $page = $fetch($path)[1];
+    check(preg_match('~<body\b(?:[^>"]|"[^"]*")*>\s*<!--email_off-->~s', $page) === 1 && str_contains($page, '<!--/email_off-->'), "$path: mail address is not kept readable");
+    check(preg_match('#href="https://(arcanada\.ai|datarim\.club)/?"#', $page) === 0, "$path: link without a language redirects");
+    check(str_contains($page, 'href="https://github.com/Arcanada-one/wiki-arcana#readme"'), "$path: documentation link is missing");
+}
 proc_terminate($server);
 
 check(str_contains($index, 'header("Location: {$redirect}", true, 302)'), 'prefix-less routing must issue a 302');
