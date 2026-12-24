@@ -116,6 +116,15 @@ $body = $fetch('/en/?a=1&x=%22%3E')[1];
 check(str_contains($body, 'href="/ru/?a=1&amp;x=%22%3E"'), 'language link must carry the query');
 check(str_contains($body, 'u.hash = w.location.hash'), 'header script must apply the fragment');
 check(preg_match('#<(?:link rel="(?:canonical|alternate)"|meta property="og:url")[^>]*\?#', $body) === 0, 'canonical and hreflang must not carry the query');
+// Whose project this is and how to write stay on the page, in both languages.
+foreach (['en' => 'A project of the Laboratory of Autonomous Systems and Technologies (LAST)', 'ru' => 'Проект Лаборатории Автономных Систем и Технологий (LAST)'] as $code => $line) {
+    $page = $fetch("/{$code}/")[1];
+    check(preg_match('#<a href="https://arcanada\.ai/' . $code . '/"[^>]*>' . preg_quote($line, '#') . '</a>#u', $page) === 1, "$code: laboratory line is missing");
+    check(str_contains($page, 'href="mailto:mail@arcanada.ai"'), "$code: contact is missing");
+    preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $page, $block);
+    $graph = json_decode($block[1] ?? '', true)['@graph'] ?? [];
+    check(array_column($graph, '@type') === ['Organization', 'WebSite', 'CreativeWork'], "$code: structured data is missing");
+}
 proc_terminate($server);
 
 check(str_contains($index, 'header("Location: {$redirect}", true, 302)'), 'prefix-less routing must issue a 302');

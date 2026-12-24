@@ -10,6 +10,8 @@
             WIKI ARCANA
           </span>
           <p class="mt-3 text-sm" :class="dark ? 'text-void-500' : 'text-void-400'"><?= htmlspecialchars(t('footer_brand_note')) ?></p>
+          <p class="mt-3 text-sm" :class="dark ? 'text-void-400' : 'text-void-500'"><a href="https://arcanada.ai/<?= $lang ?>/" target="_blank" rel="noopener" class="transition-colors hover:text-violet-400"><?= htmlspecialchars(t('footer_lab_line')) ?></a></p>
+          <p class="mt-2 text-sm" :class="dark ? 'text-void-400' : 'text-void-500'"><a href="mailto:mail@arcanada.ai" class="transition-colors hover:text-violet-400">mail@arcanada.ai</a></p>
         </div>
 
         <!-- Related engines (Wiki Arcana orchestrates over these) -->

@@ -30,6 +30,18 @@ $ogImageUrl = url('img/og-image.svg');
     <link rel="alternate" hreflang="ru" href="<?= url('ru/') ?>">
     <link rel="alternate" hreflang="x-default" href="<?= url('en/') ?>">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <?php
+    $labId = 'https://arcanada.ai/#organization';
+    $structuredData = ['@context' => 'https://schema.org', '@graph' => [
+        ['@type' => 'Organization', '@id' => $labId, 'name' => 'Arcanada', 'url' => 'https://arcanada.ai/',
+         'sameAs' => ['https://github.com/Arcanada-one', 'https://www.linkedin.com/company/arcanada/']],
+        ['@type' => 'WebSite', '@id' => url() . '/#website', 'name' => $config['site_name'], 'url' => url() . '/',
+         'inLanguage' => $config['supported_langs'], 'publisher' => ['@id' => $labId]],
+        ['@type' => 'CreativeWork', '@id' => url() . '/#archive', 'name' => $config['site_name'], 'url' => url() . '/',
+         'description' => $pageDesc, 'inLanguage' => $lang, 'publisher' => ['@id' => $labId]],
+    ]];
+    ?>
+    <script type="application/ld+json"><?= json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 
     <!-- Fonts — shared Arcanada type ramp: Cinzel (display), DM Sans (body), JetBrains Mono. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
