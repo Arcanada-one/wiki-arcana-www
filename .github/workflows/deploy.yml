@@ -6,7 +6,7 @@ on:
 
 jobs:
   call:
-    uses: Arcanada-one/shared-workflows/.github/workflows/deploy-static-site.yml@5527b0a485bc243ebdd704c3244b98428f162a81 # v1
+    uses: Arcanada-one/shared-workflows/.github/workflows/deploy-static-site.yml@f2d594e2ec391c6d86a5b8f60ffe90ad5bbd4ec3 # v1
     with:
       domain: arcanada.wiki
       webroot: arcanada.wiki
