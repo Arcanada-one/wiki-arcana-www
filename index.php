@@ -41,6 +41,7 @@ setcookie('lang', $lang, [
 $pagesDir = $config['paths']['pages'];
 $file = match ($path) {
     '/' => "{$pagesDir}/home.php",
+    '/privacy' => "{$pagesDir}/privacy.php",
     default => null,
 };
 

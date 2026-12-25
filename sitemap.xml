@@ -10,4 +10,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://arcanada.wiki/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://arcanada.wiki/ru/"/>
   </url>
+  <url>
+    <loc>https://arcanada.wiki/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcanada.wiki/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arcanada.wiki/ru/privacy"/>
+  </url>
+  <url>
+    <loc>https://arcanada.wiki/ru/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcanada.wiki/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arcanada.wiki/ru/privacy"/>
+  </url>
 </urlset>

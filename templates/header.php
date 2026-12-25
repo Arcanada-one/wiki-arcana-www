@@ -26,9 +26,9 @@ $ogImageUrl = url('img/og-image.svg');
     <meta name="twitter:description" content="<?= htmlspecialchars($pageDesc, ENT_QUOTES) ?>">
     <meta name="twitter:image" content="<?= htmlspecialchars($ogImageUrl, ENT_QUOTES) ?>">
     <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES) ?>">
-    <link rel="alternate" hreflang="en" href="<?= url('en/') ?>">
-    <link rel="alternate" hreflang="ru" href="<?= url('ru/') ?>">
-    <link rel="alternate" hreflang="x-default" href="<?= url('en/') ?>">
+    <link rel="alternate" hreflang="en" href="<?= htmlspecialchars(url(lang_url(current_path(), 'en')), ENT_QUOTES) ?>">
+    <link rel="alternate" hreflang="ru" href="<?= htmlspecialchars(url(lang_url(current_path(), 'ru')), ENT_QUOTES) ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= htmlspecialchars(url(lang_url(current_path(), 'en')), ENT_QUOTES) ?>">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <?php
     $labId = 'https://arcanada.ai/#organization';

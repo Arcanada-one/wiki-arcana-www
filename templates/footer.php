@@ -52,9 +52,11 @@
         <span class="text-sm font-medium italic tracking-wide" :class="dark ? 'text-gold-400/70' : 'text-gold-600/70'"><?= htmlspecialchars(t('slogan')) ?></span>
       </div>
 
+      <p class="mb-4 text-center text-xs" :class="dark ? 'text-void-400' : 'text-void-500'"><?= htmlspecialchars(t('operator_line')) ?></p>
+
       <div class="flex flex-col items-center justify-between gap-4 text-xs sm:flex-row" :class="dark ? 'text-void-500' : 'text-void-400'">
         <span>&copy; <?= date('Y') ?> Arcanada. <?= htmlspecialchars(t('footer_rights')) ?></span>
-        <span class="opacity-50">arcanada.wiki</span>
+        <a href="<?= lang_url('/privacy') ?>" class="transition-colors hover:text-violet-400"><?= htmlspecialchars(t('privacy_title')) ?></a>
       </div>
     </div>
   </footer>

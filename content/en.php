@@ -34,4 +34,17 @@ return [
     'tier_council_desc' => 'Strategic knowledge reserved for the inner council.',
     'tier_hidden_label' => 'Holocron',
     'tier_hidden_desc' => 'Sealed holocrons — the deepest, most guarded vault.',
+
+    'operator_line' => 'Operator: Pavel Valentov, an individual; the company is not yet incorporated (registration pending)',
+    'privacy_title' => 'Website privacy',
+    'privacy_description' => 'What the website arcanada.wiki stores in the browser, which other services it calls, and who operates it.',
+    'privacy_intro' => 'This page covers the website arcanada.wiki only. The site has no accounts and no forms.',
+    'privacy_browser_title' => 'What your browser stores',
+    'privacy_browser_text' => 'A cookie named lang keeps your language for one year. If you change the colour theme, the choice is kept in local storage under theme.',
+    'privacy_analytics_title' => 'Analytics',
+    'privacy_analytics_text' => 'The site loads no analytics.',
+    'privacy_requests_title' => 'Other services',
+    'privacy_requests_text' => 'The site is delivered through Cloudflare. The pages load fonts from Google Fonts and one script from jsDelivr. These services receive your IP address with the request.',
+    'privacy_operator_title' => 'Operator and contact',
+    'privacy_contact_text' => 'Questions or data requests:',
 ];

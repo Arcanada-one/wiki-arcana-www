@@ -136,6 +136,19 @@ foreach (['/en/', '/ru/'] as $path) {
     check(preg_match('#href="https://(arcanada\.ai|datarim\.club)/?"#', $page) === 0, "$path: link without a language redirects");
     check(str_contains($page, 'href="https://github.com/Arcanada-one/wiki-arcana#readme"'), "$path: documentation link is missing");
 }
+// Who operates the site stands on every page and on the privacy page, in both languages.
+foreach (['en' => 'Operator: Pavel Valentov, an individual; the company is not yet incorporated (registration pending)', 'ru' => 'Оператор: Павел Валентов, физическое лицо; компания ещё не зарегистрирована (регистрация в процессе)'] as $code => $line) {
+    foreach (['/' => 1, '/privacy' => 2] as $route => $times) {
+        $page = $fetch("/{$code}{$route}")[1];
+        check(substr_count($page, $line) === $times, "$code$route: operator line is missing");
+        check(str_contains($page, "href=\"/{$code}/privacy\""), "$code$route: link to the privacy page is missing");
+        check(str_contains($page, '<link rel="alternate" hreflang="ru" href="https://arcanada.wiki/ru' . $route . '">'), "$code$route: hreflang must name the same page");
+        check(preg_match('/privacy_[a-z_]+|operator_line/', $page) === 0, "$code$route: untranslated key");
+    }
+}
+check($fetch('/privacy')[0] === '/en/privacy', 'privacy page without a language must redirect');
+check(str_contains($fetch('/en/other')[1], '404 Not Found'), 'an unknown page must stay a 404');
+check(substr_count(source("$root/sitemap.xml"), '<loc>') === 4, 'sitemap must list both pages in both languages');
 proc_terminate($server);
 
 check(str_contains($index, 'header("Location: {$redirect}", true, 302)'), 'prefix-less routing must issue a 302');
@@ -200,7 +213,7 @@ check(!str_contains(source("$root/css/tw.css"), ':not(.dark)'), 'built CSS must 
 check(!str_contains($allUi, ':not(.dark)'), 'templates must not use :not(.dark)');
 
 $publicText = '';
-foreach (['index.php', 'functions.php', 'content/en.php', 'content/ru.php', 'templates/header.php', 'templates/footer.php', 'pages/home.php'] as $file) {
+foreach (['index.php', 'functions.php', 'content/en.php', 'content/ru.php', 'templates/header.php', 'templates/footer.php', 'pages/home.php', 'pages/privacy.php'] as $file) {
     $publicText .= source("$root/$file");
 }
 check(!preg_match('/password|local login|basic auth/i', $publicText), 'local authentication UI/copy detected');

@@ -7,4 +7,6 @@ A project of Arcanada, the Laboratory of Autonomous Systems and Technologies (LA
 - Stage: in development. No knowledge content is published yet, so there is nothing to try.
 - Documentation: https://github.com/Arcanada-one/wiki-arcana#readme
 - Repository: https://github.com/Arcanada-one/wiki-arcana
+- Operator: Pavel Valentov, an individual; the company is not yet incorporated (registration pending)
+- Website privacy: https://arcanada.wiki/en/privacy
 - Contact: mail@arcanada.ai
